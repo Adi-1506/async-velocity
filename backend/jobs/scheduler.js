@@ -34,7 +34,7 @@ async function processTeam(team, io, now = new Date()) {
         "YYYY-MM-DD HH:mm",
         team.timezone,
       );
-    if (local.isBefore(due)) continue;
+    if (due.isBefore(team.createdAt) || local.isBefore(due)) continue;
     const rows = await Standup.find({
       team: team._id,
       date: { $gte: day.toDate(), $lt: day.clone().add(1, "day").toDate() },
@@ -72,7 +72,7 @@ async function processTeam(team, io, now = new Date()) {
     const start = end
       .clone()
       .subtract(team.digestFrequency === "weekly" ? 7 : 1, "days");
-    if (end.isBefore(team.createdAt)) continue;
+    if (end.isSameOrBefore(team.createdAt)) continue;
     const rows = await Standup.find({
       team: team._id,
       date: { $gte: start.toDate(), $lt: end.toDate() },
