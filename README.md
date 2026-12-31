@@ -1,8 +1,18 @@
-# StandupBot
+# Async Velocity · StandupBot
 
-A web-only asynchronous standup workspace built with Next.js, Express, and MongoDB.
+[![Verify](https://github.com/Adi-1506/async-velocity/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Adi-1506/async-velocity/actions/workflows/verify.yml)
 
-## What works
+Teams can share daily updates across time zones. A member flags a blocker in a check-in, teammates see it in the live feed, and the team can track its resolution and review daily or weekly digests.
+
+**Next.js · Express · MongoDB**  
+
+[Local setup](#local-setup) · [Test commands](#commands) · [Browser test](frontend/tests/workflow.spec.ts) · [Operations](OPERATIONS.md)
+
+### How scheduling works
+
+Each team follows its own working days and time zone. After a restart, the scheduler checks for missed digests from the last seven days. Database constraints prevent duplicate entries.
+
+## Features
 
 - Member registration and sign-in; administrator and super-administrator permissions.
 - Revocable eight-hour server sessions, logout everywhere, password changes, authenticator MFA, and passkeys.
@@ -27,8 +37,6 @@ Use Node.js 22 or newer and MongoDB. Production should use authenticated MongoDB
 5. In `frontend`, run `npm ci --ignore-scripts`. Copy `.env.example` to `.env.local` if needed, and run `npm run dev`.
 6. Open `http://localhost:3000/admin/login`, create a team, and add registered members by email. Members register at `/register`.
 
-Existing development environment files were preserved. Legacy scripts that deleted collections or seeded known passwords are disabled. Never reuse old demonstration accounts/passwords in production.
-
 ## Commands
 
 | Directory | Command | Purpose |
@@ -51,9 +59,3 @@ Browser tests use installed Edge on Windows and Playwright Chromium on Linux. On
 ## Product boundaries
 
 Participation reports use current team membership and configured workdays; historical membership changes are not reconstructed. Team selection currently loads up to 100 teams; larger deployments need paginated team selection. Daily/weekly digests catch up completed periods within the previous seven days. SMTP, Turnstile, production backups, monitoring, DNS, and hosting require operator configuration. There is no Slack/Teams integration, billing, health-data workflow, upload service, or AI integration.
-
-## Repository
-
-Git tracks both application folders and the root workflow/configuration files. Local environment files, generated output, dependencies, and transcript scratch files are excluded from version control.
-
-The local pre-commit hook runs Gitleaks. CI definitions perform dependency checks, tests, production builds, browser tests, secret scanning, and CodeQL analysis once committed to a compatible GitHub repository. Remote branch protection and required checks must be enabled separately.
